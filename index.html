@@ -1,0 +1,447 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>My Portfolio</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, Helvetica, sans-serif;
+      color: #072822;
+      background: #ffffff;
+    }
+
+    .top-title {
+      background: #0f6b5a;
+      color: white;
+      text-align: center;
+      padding: 18px 12px;
+      font-size: 28px;
+      font-weight: bold;
+    }
+
+    .header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 12px 40px;
+      background: #0b6b5a;
+    }
+
+    .logo {
+      color: white;
+      font-size: 20px;
+      font-weight: bold;
+    }
+
+    .nav {
+      display: flex;
+      gap: 22px;
+      align-items: center;
+    }
+
+    .nav a {
+      color: white;
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    .download-btn {
+      background: white;
+      color: #0b6b5a;
+      border: none;
+      padding: 8px 14px;
+      border-radius: 20px;
+      font-weight: bold;
+      cursor: pointer;
+    }
+
+    .hero {
+      display: flex;
+      gap: 30px;
+      align-items: center;
+      padding: 60px 40px;
+      background: #0f6b5a;
+      color: white;
+    }
+
+    .hero-left {
+      flex: 1;
+      max-width: 720px;
+    }
+
+    .small-line {
+      color: #d7e8e3;
+      font-size: 14px;
+      margin-bottom: 18px;
+    }
+
+    .hero-title {
+      font-size: 48px;
+      margin: 0 0 14px 0;
+      line-height: 1.05;
+      font-weight: 700;
+    }
+
+    .hero-text {
+      color: #d7e8e3;
+      font-size: 16px;
+      max-width: 620px;
+    }
+
+    .hero-actions {
+      margin-top: 22px;
+      display: flex;
+      gap: 12px;
+      align-items: center;
+    }
+
+    .btn-outline {
+      background: white;
+      color: #0b6b5a;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .btn-play {
+      width: 44px;
+      height: 44px;
+      border-radius: 50%;
+      border: 2px solid white;
+      background: transparent;
+      color: white;
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    .hero-right {
+      width: 320px;
+      display: flex;
+      justify-content: center;
+    }
+
+    .profile-card {
+      background: white;
+      border-radius: 8px;
+      padding: 6px;
+    }
+
+    .profile-card img {
+      display: block;
+      width: 300px;
+      height: 360px;
+      object-fit: cover;
+      border-radius: 6px;
+    }
+
+    .nav-separator {
+      height: 6px;
+      background: #072822;
+    }
+
+    .services {
+      padding: 40px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .services-grid {
+      display: flex;
+      gap: 18px;
+      justify-content: space-between;
+      margin-top: 18px;
+    }
+
+    .service {
+      background: #fbfbfb;
+      border: 1px solid #e8e8e8;
+      padding: 20px;
+      border-radius: 8px;
+      width: 32%;
+      box-sizing: border-box;
+    }
+
+    .service h3 {
+      margin-top: 8px;
+      margin-bottom: 8px;
+      font-size: 18px;
+    }
+
+    .service p {
+      font-size: 14px;
+      color: #555;
+      margin-bottom: 12px;
+    }
+
+    .about {
+      background: #f6f7f7;
+      padding: 40px;
+      display: flex;
+      gap: 20px;
+      max-width: 1100px;
+      margin: 20px auto;
+      border-radius: 6px;
+    }
+
+    .about-left {
+      flex: 1;
+    }
+
+    .about-right {
+      width: 300px;
+    }
+
+    .skills {
+      padding: 40px;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    .skill {
+      margin-bottom: 14px;
+    }
+
+    .skill-name {
+      font-size: 14px;
+      margin-bottom: 6px;
+    }
+
+    .skill-bar {
+      background: #e8e8e8;
+      height: 10px;
+      border-radius: 6px;
+      overflow: hidden;
+    }
+
+    .skill-level {
+      height: 10px;
+      background: #0b6b5a;
+      width: 60%;
+    }
+
+    .contact {
+      padding: 40px;
+      max-width: 700px;
+      margin: 30px auto;
+      background: #fafafa;
+      border-radius: 6px;
+      border: 1px solid #eee;
+    }
+
+    .contact input, .contact textarea {
+      width: 100%;
+      padding: 10px;
+      margin-bottom: 12px;
+      border-radius: 6px;
+      border: 1px solid #ddd;
+      box-sizing: border-box;
+      font-size: 14px;
+    }
+
+    .contact .send-btn {
+      background: #0b6b5a;
+      color: white;
+      padding: 10px 14px;
+      border: none;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: bold;
+    }
+
+    .footer {
+      padding: 16px;
+      text-align: center;
+      color: #666;
+      font-size: 14px;
+    }
+
+    @media (max-width: 900px) {
+      .hero {
+        flex-direction: column;
+        text-align: center;
+      }
+      .hero-right {
+        width: 100%;
+        margin-top: 18px;
+      }
+      .services-grid {
+        flex-direction: column;
+      }
+      .service {
+        width: 100%;
+      }
+      .about {
+        flex-direction: column;
+      }
+    }
+
+    @media (max-width: 420px) {
+      .header { padding: 10px 16px; }
+      .nav { gap: 12px; font-size: 13px; }
+      .hero { padding: 30px 16px; }
+      .hero-title { font-size: 32px; }
+      .hero-left { max-width: none; }
+      .profile-card img { width: 220px; height: 260px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div class="top-title">My Portfolio</div>
+
+  <div class="header">
+    <div class="logo">Sarvesh Kawre</div>
+    <div class="nav">
+      <a href="#home">Home</a>
+      <a href="#about">About</a>
+      <a href="#services">Services</a>
+      <a href="#skills">Skills</a>
+      <a href="#portfolio">Portfolio</a>
+      <a href="#contact">Contact</a>
+      <button class="download-btn">Download CV</button>
+    </div>
+  </div>
+
+  <div class="nav-separator"></div>
+
+  <section id="home">
+    <div class="hero">
+      <div class="hero-left">
+        <div class="small-line">Get Every Single Solution.</div>
+        <h1 class="hero-title">I'm Designer<br>Sarvesh Kawre</h1>
+        <div class="hero-text">I create clean and modern websites. I focus on good design and simple user-friendly interfaces. I build responsive pages that look great on any screen.</div>
+        <div class="hero-actions">
+          <button class="btn-outline">About Me</button>
+          <button class="btn-play" aria-label="Play video">►</button>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="profile-card">
+          <img src="LUffy.png" alt="Profile photo">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="services" class="services">
+    <h2 style="margin:0;font-size:24px;">Services</h2>
+    <div class="services-grid">
+      <div class="service">
+        <div style="font-size:28px;color:#0b6b5a;">📐</div>
+        <h3>Branding & Design</h3>
+        <p>Logo design, brand identity, print design, and visual strategy for businesses.</p>
+        <ul style="padding-left:18px;color:#666;margin:0;">
+          <li>Logo & Branding</li>
+          <li>Website Design</li>
+          <li>Mobile App Design</li>
+        </ul>
+      </div>
+
+      <div class="service">
+        <div style="font-size:28px;color:#0b6b5a;">💻</div>
+        <h3>Web Development</h3>
+        <p>Frontend and simple backend work using HTML, CSS, and basic JavaScript.</p>
+        <ul style="padding-left:18px;color:#666;margin:0;">
+          <li>Responsive Websites</li>
+          <li>Content Management</li>
+          <li>Theme Setup</li>
+        </ul>
+      </div>
+
+      <div class="service">
+        <div style="font-size:28px;color:#0b6b5a;">📣</div>
+        <h3>Digital Marketing</h3>
+        <p>Help with promoting your brand online with simple strategies and content.</p>
+        <ul style="padding-left:18px;color:#666;margin:0;">
+          <li>SEO basics</li>
+          <li>Social Media</li>
+          <li>Email Tips</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section id="about" class="about">
+    <div class="about-left">
+      <h2 style="margin-top:0;margin-bottom:8px;">About Me</h2>
+      <p style="color:#444;margin-top:0;">
+        I am a designer and developer who loves simple and elegant interfaces. I enjoy turning ideas into real products by writing clean code and designing human-centered layouts.
+      </p>
+      <p style="color:#444;">
+        I am available for freelance work and small projects. I learn new things every day and try to improve my skills in design and web development.
+      </p>
+    </div>
+    <div class="about-right">
+      <h3 style="margin-top:0;">Contact Info</h3>
+      <p style="margin:0;color:#444;">Email: youremail@example.com</p>
+      <p style="margin:0;color:#444;">Phone: +91 98765 43210</p>
+      <p style="margin-top:10px;color:#444;">Location: Your City, Country</p>
+    </div>
+  </section>
+
+  <section id="skills" class="skills">
+    <h2 style="margin:0 0 16px 0;font-size:24px;">Skills</h2>
+    <div class="skill">
+      <div class="skill-name">HTML</div>
+      <div class="skill-bar"><div class="skill-level" style="width:90%"></div></div>
+    </div>
+
+    <div class="skill">
+      <div class="skill-name">CSS</div>
+      <div class="skill-bar"><div class="skill-level" style="width:85%"></div></div>
+    </div>
+
+    <div class="skill">
+      <div class="skill-name">JavaScript</div>
+      <div class="skill-bar"><div class="skill-level" style="width:60%"></div></div>
+    </div>
+
+    <div style="margin-top:18px;color:#555;">You can update the widths above to show different skill levels.</div>
+  </section>
+
+  <section id="portfolio" style="padding:40px;max-width:1100px;margin:0 auto;">
+    <h2 style="margin:0 0 18px 0;font-size:24px;">Portfolio</h2>
+    <div style="display:flex;gap:18px;flex-wrap:wrap;">
+      <div style="flex:1 1 32%;background:#fafafa;border:1px solid #eee;padding:12px;border-radius:6px;">
+        <img src="https://images.unsplash.com/photo-1508921912186-1d1a45ebb3c1?q=80&w=1200" style="width:100%;height:160px;object-fit:cover;border-radius:4px;" alt="Project 1">
+        <h4 style="margin:8px 0 6px 0;">Project One</h4>
+        <p style="margin:0;color:#555;font-size:14px;">Short description of the project.</p>
+      </div>
+
+      <div style="flex:1 1 32%;background:#fafafa;border:1px solid #eee;padding:12px;border-radius:6px;">
+        <img src="https://images.unsplash.com/photo-1498050108023-c5249f4df085?q=80&w=1200" style="width:100%;height:160px;object-fit:cover;border-radius:4px;" alt="Project 2">
+        <h4 style="margin:8px 0 6px 0;">Project Two</h4>
+        <p style="margin:0;color:#555;font-size:14px;">Short description of the project.</p>
+      </div>
+
+      <div style="flex:1 1 32%;background:#fafafa;border:1px solid #eee;padding:12px;border-radius:6px;">
+        <img src="https://images.unsplash.com/photo-1492715864655-6a9d6f4f2c2f?q=80&w=1200" style="width:100%;height:160px;object-fit:cover;border-radius:4px;" alt="Project 3">
+        <h4 style="margin:8px 0 6px 0;">Project Three</h4>
+        <p style="margin:0;color:#555;font-size:14px;">Short description of the project.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="contact" class="contact">
+    <h2 style="margin-top:0;">Contact Me</h2>
+    <form>
+      <input type="text" placeholder="Your name" required />
+      <input type="email" placeholder="Your email" required />
+      <textarea rows="5" placeholder="Your message" required></textarea>
+      <button class="send-btn" type="submit">Send Message</button>
+    </form>
+  </section>
+
+  <div class="footer">
+    © 2025 MyName. All rights reserved.
+  </div>
+
+</body>
+</html>
